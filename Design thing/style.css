@@ -1,0 +1,2242 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap');
+
+:root {
+  --dark-color: #2b2b2b;
+  --dark-icon-color: #fff;
+  --light-color: #f7f7f7;
+  --light-icon-color: #FFDE59;
+}
+
+/* Utility for smooth theme transitions */
+.theme-transition {
+  transition: background-color 0.6s ease,
+              filter 0.6s ease,
+              opacity 0.6s ease;
+}
+
+/* ===== Base ===== */
+body {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  background: black;
+  overflow-x: hidden;
+}
+body.no-scroll {
+  overflow: hidden;
+}
+
+/* ===== Logo & Spiral & Branding ===== */
+#logo-group {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 3s ease, top 3s ease, left 3s ease;
+  z-index: 10;
+}
+#logo-group.move-to-corner {
+  top: 20px;
+  left: 20px;
+  transform-origin: top left;
+  transform: scale(0.23);
+}
+
+#canvas-container {
+  width: 700px;
+  height: 700px;
+  position: relative;
+  z-index: 1;
+  transition: transform 2s ease;
+}
+#canvas-container.shrink {
+  transform: translateY(-200px);
+}
+#canvas-container.nudge-corner {
+  transform: translate(-120px, -280px);
+}
+
+#branding {
+  position: absolute;
+  top: 75%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1.2);
+  opacity: 0;
+  pointer-events: none;
+  text-align: center;
+  color: white;
+  letter-spacing: 2px;
+  transition: all 2s ease;
+  z-index: 2;
+}
+#branding.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Box overlay lines */
+#box-overlay {
+  position: absolute;
+  width: 800px;
+  height: 600px;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 4;
+}
+#logo-group.move-to-corner #box-overlay,
+#logo-group.move-to-corner #branding {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.line {
+  position: absolute;
+  background: white;
+  opacity: 0;
+}
+.line.top {
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+}
+.line.right {
+  top: 0;
+  right: 0;
+  width: 2px;
+  height: 0;
+}
+.line.bottom {
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+}
+.line.left {
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 0;
+}
+
+@keyframes drawTop {
+  to {
+    width: 100%;
+    opacity: 1;
+  }
+}
+@keyframes drawRight {
+  to {
+    height: 100%;
+    opacity: 1;
+  }
+}
+@keyframes drawBottom {
+  to {
+    width: 100%;
+    opacity: 1;
+  }
+}
+@keyframes drawLeft {
+  to {
+    height: 100%;
+    opacity: 1;
+  }
+}
+
+.line1 {
+  font-size: 2em;
+  margin-top: 0.2em;
+}
+.line2 {
+  font-size: 1em;
+  margin: 0.2em;
+}
+
+/* ===== Cursor & Typing ===== */
+.cursor {
+  display: inline-block;
+  animation: blink 0.8s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ===== Scroll Section & Overlays ===== */
+#scroll-section {
+  position: relative;
+  z-index: 1;
+  min-height: 500vh;
+}
+.scroll-content {
+  position: relative;
+  padding: 150px 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: 2rem;
+  color: #111;
+  top: 0;
+  left: 17%;
+}
+
+#white-overlay,
+#black-slice {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  pointer-events: none;
+}
+#white-overlay {
+  height: 100%;
+  background: white;
+  z-index: -2;
+  transform: translateY(100%);
+  transition: transform 2s ease;
+}
+@keyframes revealWhite {
+  to {
+    transform: translateY(0);
+  }
+}
+body.scrolled #white-overlay {
+  animation: revealWhite 2s forwards;
+}
+
+#black-slice {
+  height: 15vh;
+  background: black;
+  z-index: -1;
+  transform: translateY(100%);
+  transition: transform 2s ease;
+}
+@keyframes revealBlack {
+  to {
+    transform: translateY(0);
+  }
+}
+body.blacked #black-slice {
+  animation: revealBlack 2s forwards;
+}
+
+/* ===== Canvas Styling ===== */
+#turtleCanvas {
+  position: relative;
+  z-index: 1000033232230;
+  background-color: transparent !important;
+  filter: invert(0);
+  opacity: 1;
+}
+#turtleCanvas.inverted {
+  filter: invert(1);
+}
+
+/* ===== Dark/Light Toggle ===== */
+.toggle-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9933339;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+body.show-toggle .toggle-container {
+  opacity: 1;
+  pointer-events: auto;
+}
+.btn {
+  background-color: #fff;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 8px 60px rgba(0, 0, 0, 0.1),
+    inset 0 8px 8px rgba(0, 0, 0, 0.1),
+    inset 0 -4px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.btn:hover {
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+.btn__indicator {
+  background-color: #fff;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  position: absolute;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+.btn__icon-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.btn__icon {
+  color: var(--light-icon-color);
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+}
+.btn__icon.animated {
+  animation: spin 0.5s;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+body.darkmode {
+  background: white;
+}
+body.darkmode .scroll-content {
+  color: #eee;
+}
+body.darkmode #white-overlay {
+  background: black;
+}
+body.darkmode #black-slice {
+  background: white;
+}
+body.darkmode .btn__indicator {
+  transform: translateX(1.5rem);
+  background-color: var(--dark-color);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+}
+body.darkmode .btn__icon {
+  color: var(--dark-icon-color);
+}
+
+/* theme transitions */
+body,
+#white-overlay,
+#black-slice,
+.scroll-content,
+#turtleCanvas {
+  transition: background-color 0.6s ease,
+              color 0.6s ease,
+              filter 0.6s ease,
+              opacity 0.6s ease;
+}
+
+/* ===== Calendar Flip Overlay ===== */
+#calendar-flip {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -30%) scale(0.8);
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+#calendar-flip.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+#calendar-flip.fade-out {
+  opacity: 0;
+}
+
+.calendar-container {
+  display: inline-flex;
+  gap: 0.5rem;
+  perspective: 800px;
+}
+.card {
+  width: min(80px, 18vw);
+  height: min(100px, 22vw);
+  background: #ccc;
+  border-radius: 6px;
+  transform-style: preserve-3d;
+  transform-origin: bottom;
+  backface-visibility: hidden;
+}
+@keyframes flipPage {
+  from {
+    transform: rotateX(0deg);
+  }
+  to {
+    transform: rotateX(90deg);
+  }
+}
+
+.calendar-final {
+  margin-top: 1rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.calendar-final.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cal-header {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  justify-content: center;
+  text-align: center;
+}
+.cal-grid {
+  border-collapse: collapse;
+  margin: 0 auto;
+  font-size: 0.9rem;
+}
+.cal-grid th,
+.cal-grid td {
+  width: min(30px, 6vw);
+  height: min(30px, 6vw);
+  text-align: center;
+  border: 1px solid currentColor;
+  color: currentColor;
+}
+.cal-grid td.highlight {
+  background: currentColor;
+  color: var(--color);
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+/* Calendar color themes */
+#calendar-flip.show {
+  color: #fff;
+}
+#calendar-flip.show .cal-grid th,
+#calendar-flip.show .cal-grid td {
+  border-color: #fff;
+  color: #fff;
+}
+#calendar-flip.show .cal-grid td.highlight {
+  background: #fff;
+  color: #000;
+}
+
+body.darkmode #calendar-flip.show {
+  color: #000;
+}
+body.darkmode #calendar-flip.show .cal-grid th,
+body.darkmode #calendar-flip.show .cal-grid td {
+  border-color: #000;
+  color: #000;
+}
+body.darkmode #calendar-flip.show .cal-grid td.highlight {
+  background: #000;
+  color: #fff;
+}
+
+#birthday-title {
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  color: var(--text-color);
+  transition: color 0.3s ease;
+}
+
+/* ===== Hobbies Section (mirrors calendar-flip) ===== */
+#hobbies-section {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -30%) scale(0.8);
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+#hobbies-section.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* heading simply inherits container color */
+#hobbies-section h2 {
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  color: #fff;
+  transition: none;
+}
+body.darkmode #hobbies-section h2 {
+  color: #000 !important;
+}
+
+/* ===== Hobbies Items Row ===== */
+#hobbies-section .hobby-items {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 80%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding-top: 1rem;
+}
+#hobbies-section .hobby {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: currentColor;
+  text-align: center;
+  flex: 1;
+}
+#hobbies-section .hobby-items {
+  position: relative;
+  width: 80%;
+  max-width: 600px;
+  height: 2rem;
+  margin: 0 auto;
+  padding-top: 1rem;
+}
+/* shared hobby styling */
+#hobbies-section .hobby {
+  position: absolute;
+  top: 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #fff;
+  white-space: nowrap;
+}
+body.darkmode #hobbies-section .hobby {
+  color: #000 !important;
+}
+/* left-aligned */
+#hobby-basketball {
+  left: -100%;
+  text-align: center;
+}
+#hobby-soccer {
+  left: -33%;
+  text-align: center;
+}
+/* horizontally centered */
+#hobby-math {
+  left: 30%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+#hobby-cs {
+  right: -50%;
+  text-align: center;
+}
+/* right-aligned */
+#hobby-physics {
+  right: -100%;
+  text-align: center;
+}
+/* ===== Hobby Icons ===== */
+#hobbies-section .hobby i {
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+  color: currentColor;
+  opacity: 0;
+  transform: scale(0.5);
+}
+/* pop-in animation */
+@keyframes popIcon {
+  0%   { opacity: 0; transform: scale(0.5) rotate(0deg); }
+  60%  { opacity: 1; transform: scale(1.2) rotate(0deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+/* spin for the atom */
+@keyframes spinAtom {
+  0%   { opacity: 0; transform: scale(0.5) rotate(0deg); }
+  60%  { opacity: 1; transform: scale(1.2) rotate(180deg); }
+  100% { opacity: 1; transform: scale(1) rotate(360deg); }
+}
+/* trigger animations when the section shows */
+#hobbies-section.show #hobby-basketball i {
+  animation: popIcon 0.6s ease-out forwards 0.2s;
+}
+#hobbies-section.show #hobby-math i {
+  animation: popIcon 0.6s ease-out forwards 0.4s;
+}
+#hobbies-section.show #hobby-physics i {
+  animation: spinAtom 0.8s ease-out forwards 0.6s;
+}
+#hobbies-section.show #hobby-cs i {
+  animation: popIcon 0.8s ease-out forwards 0.6s;
+}
+#hobbies-section.show #hobby-soccer i {
+  animation: spinAtom 0.8s ease-out forwards 0.6s;
+}
+
+.btn__icon {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Phrase-by-Phrase Section (Stages: start → middle → end)
+   ───────────────────────────────────────────────────────────── */
+
+/* 1) Container */
+#phrase-section {
+  position: relative;
+  margin: 4rem 0;
+  height: 300vh;
+}
+/* Shared styling for each word */
+#phrase-section .word {
+  position: fixed;
+  opacity: 0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+  font-family: 'Playfair Display', serif;
+  white-space: nowrap;
+}
+/* ───── Stage 1 (“Given” + “This”) ───── */
+#start-phrase .given {
+  top: 20vh;
+  left: 5vw;
+  font-size: 7rem;
+  transform: translate(-100%, 0);
+}
+#start-phrase .this-word {
+  top: 24vh;
+  left: 30vw;
+  font-size: 4rem;
+  transform: translate(-100%, 0);
+}
+#start-phrase .given.show {
+  transform: translate(0, 0);
+  opacity: 1;
+}
+#start-phrase .this-word.show {
+  transform: translate(0, 0);
+  opacity: 1;
+}
+#start-phrase.move-up .given,
+#start-phrase.move-up .this-word {
+  transform: translateY(-150%) translateX(0);
+  opacity: 0;
+}
+/* ───── Stage 2 (“I can tell you”) ───── */
+#middle-phrase .word {
+  top: 45vh;
+  left: 40%;
+  transform: translate(-50%, 100%);
+  font-size: 3rem;
+}
+#middle-phrase .i.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+#middle-phrase .can.show {
+  transform: translate(calc(-50% + 3ch), 0);
+  opacity: 1;
+}
+#middle-phrase .tell.show {
+  transform: translate(calc(-50% + 6ch), 0);
+  opacity: 1;
+}
+#middle-phrase .you.show {
+  transform: translate(calc(-50% + 9ch), 0);
+  opacity: 1;
+}
+#middle-phrase.fade-out .word {
+  opacity: 0;
+}
+/* ───── Stage 3 (“My name is Divay”) ───── */
+#end-phrase {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2.5rem;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+#end-phrase.show-end {
+  opacity: 1;
+}
+#phrase-section .word,
+#end-phrase {
+  z-index: 9999;
+}
+#phrase-section .word,
+#end-phrase {
+  color: #fff;
+}
+body.darkmode #phrase-section .word,
+body.darkmode #end-phrase {
+  color: black !important;
+}
+
+/* ───────────── “Want to learn more” Button Styles ───────────── */
+#learn-more-btn {
+  position: fixed;
+  bottom: 10vh;
+  left: 50%;
+  transform: translateX(-50%) translateY(2rem);
+  padding: 0.75rem 2rem;
+  font-size: 1.2rem;
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  color: white;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.6s ease,
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+  z-index: 5000;
+}
+#learn-more-btn.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+#learn-more-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+#learn-more-btn:active {
+  transform: translateX(-50%) translateY(0.1rem);
+  background: rgba(255, 255, 255, 0.3);
+}
+body.darkmode #learn-more-btn {
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.066);
+  color: #FFF;
+}
+body.darkmode #learn-more-btn:hover {
+  background: rgba(0, 0, 0, 0.25);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* ───────────── “New Page” Full‐Screen Panel ───────────── */
+#new-page {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background-color: inherit;
+  color: inherit;
+  padding: 2rem;
+  box-sizing: border-box;
+  overflow-y: auto;      /* ← no scrolling here */
+  scroll-behavior: auto !important;
+  z-index: 10000;
+  transition: left 0.6s ease;
+}
+#new-page.slide-in {
+  left: 0;
+  transition: left 0.6s ease, background-color 0.6s ease, color 0.6s ease;
+}
+
+/* Title stays in center of new-page, not scrolling */
+.basic-title {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3rem;
+  font-weight: 700;
+  text-align: center;
+  color: inherit;
+  z-index: 2;               /* keep above the scrolling content */
+  opacity: 0;               /* start hidden */
+  transition: opacity 0.3s ease;
+}
+
+#new-page.slide-in .basic-title {
+  opacity: 1;
+}
+
+/* Scrollable container inside new-page */
+.basic-info-container {
+  position: relative;
+  width: 100%;
+  height: 500vh; /* ← 300% of viewport */
+  overflow-y: auto;
+}
+
+
+/* ─── STEP A: Base .info-item must have NO box at all ─── */
+#new-page .info-item {
+  /* 1) Position it fixed in the center so we can animate it from hidden → visible */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  
+  /* 2) Start hidden at center (scale=0, opacity=0) */
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+
+  /* 3) Remove ALL box properties */
+  width: auto !important;          /* shrink-wrap around content */
+  height: auto !important;         /* shrink-wrap around content */
+  padding: 0 !important;
+  margin: 0 !important;
+  background: none !important;     /* no background box */
+  border: none !important;         /* no border */
+  border-radius: 0 !important;     /* no rounding, just in case */
+
+  /* 4) Only center icon + label, no extra spacing */
+  display: inline-flex !important; /* inline-flex so it shrinks to content */
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 0.2rem !important;          /* small gap between icon and text */
+  
+  /* 5) Default color in light mode: black */
+  color: black !important;
+
+  /* 6) Smooth transition when we add/remove “.show-…” */
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease,
+    color 0.6s ease;
+  z-index: 2 !important;
+}
+
+/* ─── STEP B: When we “show” each item, we move it out + fade it in ─── */
+#new-page .show-name {
+  transform: translate(calc(-50% +   0px), calc(-50% - 160px)) scale(1) !important;
+  opacity: 1 !important;
+}
+#new-page .show-age {
+  transform: translate(calc(-50% - 300px), calc(-50% -  40px)) scale(1) !important;
+  opacity: 1 !important;
+}
+#new-page .show-nationality {
+  transform: translate(calc(-50% + 300px), calc(-50% -  40px)) scale(1) !important;
+  opacity: 1 !important;
+}
+#new-page .show-location {
+  transform: translate(calc(-50% +  80px), calc(-50% + 140px)) scale(1) !important;
+  opacity: 1 !important;
+}
+#new-page .show-gender {
+  transform: translate(calc(-50% -  80px), calc(-50% + 140px)) scale(1) !important;
+  opacity: 1 !important;
+}
+
+/* ─── STEP C: DARK MODE – keep absolutely no box; only flip icon+text to white ─── */
+body.darkmode #new-page .info-item {
+  /* 1) Still no background or border */
+  background: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  
+  /* 2) Make icon+label white */
+  color: white !important;
+}
+
+/* Also ensure the <i> and <span class="info-label"> inside become white */
+body.darkmode #new-page .info-item i,
+body.darkmode #new-page .info-item .info-label {
+  color: white !important;
+}
+
+/* Invisible scroll-trigger markers (1px tall) */
+.scroll-trigger {
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  left: 0;
+  pointer-events: none;
+}
+.trigger-name        { top: 15%; }
+.trigger-age         { top: 30%; }
+.trigger-nationality { top: 45%; }
+.trigger-location    { top: 60%; }
+.trigger-gender      { top: 75%; }
+
+@keyframes infoIconPop {
+  0%   { opacity: 0; transform: scale(0.5); }
+  60%  { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes labelFadeIn {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+#item-name.show-name i        { animation: infoIconPop   0.6s ease forwards; }
+#item-age.show-age i          { animation: infoIconPop   0.6s ease forwards; }
+#item-nationality.show-nationality i { animation: infoIconPop   0.6s ease forwards; }
+#item-location.show-location i      { animation: infoIconPop   0.6s ease forwards; }
+#item-gender.show-gender i          { animation: infoIconPop   0.6s ease forwards; }
+
+#item-name.show-name .info-label        { animation: labelFadeIn 0.4s ease forwards 0.3s; }
+#item-age.show-age .info-label          { animation: labelFadeIn 0.4s ease forwards 0.3s; }
+#item-nationality.show-nationality .info-label { animation: labelFadeIn 0.4s ease forwards 0.3s; }
+#item-location.show-location .info-label      { animation: labelFadeIn 0.4s ease forwards 0.3s; }
+#item-gender.show-gender .info-label          { animation: labelFadeIn 0.4s ease forwards 0.3s; }
+
+/* ===== Phrase-by-Phrase Section ===== */
+#phrase-section {
+  position: relative;
+  margin: 4rem 0;
+  height: 300vh;
+}
+#phrase-section .word {
+  position: fixed;
+  opacity: 0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+  font-family: 'Playfair Display', serif;
+  white-space: nowrap;
+}
+#start-phrase .given {
+  top: 20vh;
+  left: 5vw;
+  font-size: 7rem;
+  transform: translate(-100%, 0);
+}
+#start-phrase .this-word {
+  top: 24vh;
+  left: 30vw;
+  font-size: 4rem;
+  transform: translate(-100%, 0);
+}
+#start-phrase .given.show {
+  transform: translate(0, 0);
+  opacity: 1;
+}
+#start-phrase .this-word.show {
+  transform: translate(0, 0);
+  opacity: 1;
+}
+#start-phrase.move-up .given,
+#start-phrase.move-up .this-word {
+  transform: translateY(-150%) translateX(0);
+  opacity: 0;
+}
+#middle-phrase .word {
+  top: 45vh;
+  left: 40%;
+  transform: translate(-50%, 100%);
+  font-size: 3rem;
+}
+#middle-phrase .i.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+#middle-phrase .can.show {
+  transform: translate(calc(-50% + 3ch), 0);
+  opacity: 1;
+}
+#middle-phrase .tell.show {
+  transform: translate(calc(-50% + 6ch), 0);
+  opacity: 1;
+}
+#middle-phrase .you.show {
+  transform: translate(calc(-50% + 9ch), 0);
+  opacity: 1;
+}
+#middle-phrase.fade-out .word {
+  opacity: 0;
+}
+#end-phrase {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2.5rem;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+#end-phrase.show-end {
+  opacity: 1;
+}
+#phrase-section .word,
+#end-phrase {
+  z-index: 9999;
+}
+#phrase-section .word,
+#end-phrase {
+  color: #fff;
+}
+body.darkmode #phrase-section .word,
+body.darkmode #end-phrase {
+  color: black !important;
+}
+
+/* ===== “Want to learn more” Button ===== */
+#learn-more-btn {
+  position: fixed;
+  bottom: 10vh;
+  left: 50%;
+  transform: translateX(-50%) translateY(2rem);
+  padding: 0.75rem 2rem;
+  font-size: 1.2rem;
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  color: white;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.6s ease,
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+  z-index: 5000;
+}
+#learn-more-btn.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+#learn-more-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+#learn-more-btn:active {
+  transform: translateX(-50%) translateY(0.1rem);
+  background: rgba(255, 255, 255, 0.3);
+}
+body.darkmode #learn-more-btn {
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.066);
+  color: #FFF;
+}
+body.darkmode #learn-more-btn:hover {
+  background: rgba(0, 0, 0, 0.25);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* 1) Ensure #new-page has a default (light) background and a smooth transition */
+#new-page {
+  background-color: white;
+  color: black;
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+/* 2) When darkmode is active on <body>, override #new-page to black/white */
+body.darkmode #new-page {
+  background-color: black !important;
+  color: white !important;
+}
+
+/* 3) Make absolutely sure every piece of text inside #new-page becomes white */
+body.darkmode #new-page,
+body.darkmode #new-page * {
+  color: white !important;
+}
+
+/* ─── Increase icon size ─── */
+#new-page .info-item i {
+  font-size: 2rem;    /* adjust this value as needed */
+}
+
+/* ─── Increase label (text) size ─── */
+#new-page .info-item .info-label {
+  font-size: 1.5rem;  /* adjust this value as needed */
+}
+
+/* ─── (Optional) Increase gap between icon and label ─── */
+#new-page .info-item {
+  gap: 0.5rem;        /* bump from 0.2rem to 0.5rem for more breathing room */
+}
+
+/* ─── Keep the spiral (#logo‑group) on top of the new‑page panel ─── */
+#logo-group {
+  z-index: 10004 !important;
+}
+
+/* ───────────── 1) Base style for #new-page-2 ───────────── */
+/* ────────────────────────────────────────────────────────────────────────
+   Complete CSS for Second Panel (#new-page-2)
+   ──────────────────────────────────────────────────────────────────────── */
+
+/* ───────────── 2.1 Panel Container ───────────── */
+#new-page-2 {
+  position: fixed;
+  top: 0;
+  left: 100%;                       /* off‑screen until .slide-in-2 */
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background-color: inherit;        /* inherits dark/light mode */
+  color: inherit;
+  scroll-behavior: smooth;
+  transition:
+    left 0.6s ease,
+    background-color 0.6s ease,
+    color 0.6s ease;
+  z-index: 10000;
+}
+#new-page-2.slide-in-2 {
+  left: 0;                          /* slide into view */
+}
+
+/* ───────────── 2.2 “Computer Science” Title ───────────── */
+#cs-title {
+  position: fixed;
+  top: 20px;                        /* starts here, hidden by default */
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;                  /* full‑size once it appears */
+  margin: 0;
+  opacity: 0;                       /* hidden until we set opacity = 1 */
+  transition:
+    font-size 0.2s ease,
+    left 0.2s ease,
+    transform 0.2s ease,
+    opacity 0.4s ease;
+  z-index: 2;
+}
+
+/* ───────────── 2.3 “Programming Languages” Container ───────────── */
+
+#pl-container.show {
+  opacity: 1;
+}
+
+#pl-title {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;                  /* a bit smaller than CS */
+  color: inherit;
+}
+
+/* Place the circle to the right of the title */
+
+
+/* Base style for each language bubble */
+
+/* ───────────── 2.4 “Projects I’ve Done” Container ───────────── */
+#proj-container {
+  position: fixed;
+  top: 50%;                         /* perfectly centered */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;                       /* hidden until scroll ≥ 40% */
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+#proj-container.show {
+  opacity: 1;
+}
+
+#proj-title {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: inherit;
+}
+
+/* Place the circle around the title */
+#proj-circle {
+  position: relative;
+  width: 340px;                     /* container for 4 bubbles */
+  height: 340px;
+  margin-top: 1rem;
+}
+
+/* Base style for each project bubble */
+.proj-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  opacity: 0;
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease;
+
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  color: inherit;
+}
+
+.proj-item i {
+  font-size: 2rem;
+}
+
+/* When JS adds .show-item, bubble scales up and fades in */
+.proj-item.show-item {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ───────────── 2.5 Spacer ───────────── */
+.scroll-spacer {
+  height: 400vh;                    /* enough room to scroll through 0→100% */
+}
+
+
+/* ──── Center the entire “Programming Languages” block ──── */
+#pl-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;           /* so the <h2> and circle are centered */
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+
+/* Title styling stays the same, but ensure it’s centered */
+#pl-title {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: inherit;
+}
+
+/* Create a 200×200 box directly under the title */
+#pl-circle {
+  position: relative;           /* its children (.pl-item) will be absolute inside */
+  width: 400px;
+  height: 400px;
+  margin: 1rem auto 0;          /* “auto” left/right to keep it centered under the H2 */
+}
+
+/* ──── Style each bubble (“.pl‑item”) ──── */
+.pl-item {
+  position: absolute;      /* keep absolute positioning if you still want to animate them */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;             /* space between icon and text */
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  opacity: 0;
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease;
+
+  /* REMOVE the background and shadow: */
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;         /* remove extra padding */
+  border-radius: 0 !important;   /* no rounding */
+  color: inherit;
+  padding: 0.2rem 0.4rem;
+}
+
+
+/* Icon inside each bubble */
+.pl-item i {
+  font-size: 2rem;
+  color: inherit;
+}
+
+/* When JS adds .show-item, bubble pops in (scale=1 & opacity=1) */
+.pl-item.show-item {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ─── Basic light‐mode for #new-page-2 ─── */
+#new-page-2 {
+  background-color: white;
+  color: black;
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+/* ─── Dark mode overrides for #new-page-2 ─── */
+body.darkmode #new-page-2 {
+  background-color: black !important;
+  color: white !important;
+}
+
+/* Make sure all text/icons inside also flip to white */
+body.darkmode #new-page-2,
+body.darkmode #new-page-2 * {
+  color: white !important;
+}
+
+
+/* ───────────── Base style for #new-page-3 ───────────── */
+#new-page-3 {
+  position: fixed;
+  top: 0;
+  left: 100%;                    /* off-screen to the right initially */
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background-color: inherit;     /* inherit from body (light/dark) */
+  color: inherit;
+  scroll-behavior: smooth;
+  transition: 
+    left 0.6s ease,
+    background-color 0.6s ease,
+    color 0.6s ease;
+  z-index: 10000;
+}
+#new-page-3.slide-in-3 {
+  left: 0;                       /* slides into view */
+}
+
+/* ───────────── “Mathematics” Title ───────────── */
+#math-title {
+  position: fixed;
+  top: 20px;                     /* pinned to top when Panel 3 shows */
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;               /* full-size once it appears */
+  margin: 0;
+  opacity: 0;                    /* start hidden until JS sets opacity=1 */
+  transition:
+    font-size 0.2s ease,
+    top 0.2s ease,
+    transform 0.2s ease,
+    opacity 0.4s ease;
+  z-index: 2;
+}
+
+/* ───────────── 2.1 “Topics I’ve Covered” Container ───────────── */
+#topics-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  opacity: 0;                    /* hidden until scroll threshold */
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+#topics-title {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: inherit;
+}
+#topics-list {
+  margin: 1rem auto 0;
+  padding-left: 1em;
+  list-style: disc;
+  max-width: 600px;
+  font-size: 1.2rem;
+  text-align: left;
+  color: inherit;
+  line-height: 1.5;
+}
+#topics-container.show-topics {
+  opacity: 1;
+}
+
+/* ───────────── 2.2 “Competitions & Achievements” Container ───────────── */
+#achievements-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;                    /* hidden until later scroll threshold */
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+#achievements-title {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: inherit;
+}
+#achievements-list {
+  margin: 1rem auto 0;
+  padding-left: 1em;
+  list-style: disc;
+  max-width: 600px;
+  font-size: 1.2rem;
+  text-align: left;
+  color: inherit;
+  line-height: 1.5;
+}
+#achievements-container.show-achievements {
+  opacity: 1;
+}
+
+/* ───────────── 2.3 Spacer for Panel 3 (enables scrolling) ───────────── */
+.scroll-spacer-3 {
+  height: 400vh; /* create enough vertical room so 0%→100% scroll is possible */
+}
+
+/* ─── Dark/Light Toggle for #new-page-3 ─── */
+body.darkmode #new-page-3 {
+  background-color: black !important;
+  color: white !important;
+}
+body.darkmode #new-page-3 *,
+body.darkmode #new-page-3 h1,
+body.darkmode #new-page-3 h2,
+body.darkmode #new-page-3 li {
+  color: white !important;
+}
+
+/* ─────────── Layout for “Topics I’ve Covered” (icon + text) ─────────── */
+#topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  max-width: 800px;
+  width: 90%;
+}
+.topic-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  color: inherit; /* will flip automatically in dark mode */
+  transition: background 0.3s ease;
+}
+.topic-item i {
+  font-size: 1.5rem;
+  min-width: 24px;
+  text-align: center;
+  color: inherit;
+}
+.topic-item span {
+  font-size: 1.1rem;
+  line-height: 1.3;
+  color: inherit;
+}
+
+/* On hover, lighten the background slightly */
+.topic-item:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ─────────── Layout for “Competitions & Achievements” ─────────── */
+#achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  max-width: 800px;
+  width: 90%;
+}
+.ach-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  color: inherit;
+  transition: background 0.3s ease;
+}
+.ach-item i {
+  font-size: 1.5rem;
+  min-width: 24px;
+  text-align: center;
+  color: inherit;
+}
+.ach-item span {
+  font-size: 1.1rem;
+  line-height: 1.3;
+  color: inherit;
+}
+.ach-item:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ───────── Dark/Light Override for Panel 3 Items ───────── */
+body.darkmode #topics-grid,
+body.darkmode #achievements-grid {
+  /* In dark mode, make the item backgrounds a bit lighter to stand out */
+  /* You can adjust these RGBA values as you prefer */
+}
+body.darkmode .topic-item,
+
+
+/* ───────────── 1) Base style for #new-page-4 ───────────── */
+/* ───────────── 1) Base style for #new-page-4 ───────────── */
+
+/* in your CSS */
+#concepts-container {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+#concepts-container.show-concepts {
+  opacity: 1;
+}
+/* Panel 4 container: off‑screen to the right until we add .slide-in-4 */
+
+/* ───────────── Panel 4 (“Chemistry”) Full Styles ───────────── */
+/* ───────── Base for #new-page-4 ───────── */
+#new-page-4 {
+  position: fixed;
+  top: 0;
+  left: 100%;           /* off-screen to the right */
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background-color: inherit;
+  color: inherit;
+  scroll-behavior: smooth;
+  transition: left 0.6s ease,
+              background-color 0.6s ease,
+              color 0.6s ease;
+  z-index: 10000;
+}
+#new-page-4.slide-in-4 {
+  left: 0;              /* slides into view */
+}
+
+/* ───────── “Chemistry” Title ───────── */
+#chem-title {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  margin: 0;
+  opacity: 0;
+  transition: font-size 0.2s ease,
+              top 0.2s ease,
+              opacity 0.4s ease;
+  z-index: 2;
+}
+
+/* ───────── Concepts Learned Container ───────── */
+#chem-topics-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+#chem-topics-container.show-concepts {
+  opacity: 1;
+}
+#chem-topics-title {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+}
+#chem-topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  max-width: 800px;
+  width: 90%;
+}
+.concept-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  color: inherit;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.concept-item.show-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+.concept-item i {
+  font-size: 1.5rem;
+  min-width: 24px;
+}
+
+/* ───────── More Concepts Learned Container ───────── */
+#chem-achievements-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+#chem-achievements-container.show-more {
+  opacity: 1;
+}
+#chem-achievements-title {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+#chem-achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+  max-width: 800px;
+  width: 90%;
+}
+
+/* ───────── Spacer ───────── */
+.scroll-spacer-4 {
+  height: 600vh;
+}
+
+/* ─── Dark mode overrides ─── */
+body.darkmode #new-page-4,
+body.darkmode #new-page-4 * {
+  color: white !important;
+}
+
+/* Ensure all panels smoothly transition their background */
+#new-page,
+#new-page-2,
+#new-page-3,
+#new-page-4 {
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+/* Light mode defaults (you likely already have these) */
+#new-page,
+#new-page-2,
+#new-page-3,
+#new-page-4 {
+  background-color: white;
+  color: black;
+}
+
+/* Dark mode overrides */
+body.darkmode #new-page,
+body.darkmode #new-page-2,
+body.darkmode #new-page-3,
+body.darkmode #new-page-4 {
+  background-color: black !important;
+  color: white !important;
+}
+
+
+/* ───────── Base for #new-page-5 ───────── */
+#new-page-5 {
+  position: fixed;
+  top: 0;
+  left: 100%;           /* off-screen to the right */
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background-color: inherit;
+  color: inherit;
+  scroll-behavior: smooth;
+  transition: left 0.6s ease,
+              background-color 0.6s ease,
+              color 0.6s ease;
+  z-index: 10000;
+}
+#new-page-5.slide-in-5 {
+  left: 0;              /* slides into view */
+}
+
+/* ───────── “Physics” Title ───────── */
+#phys-title {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  margin: 0;
+  opacity: 0;
+  transition: font-size 0.2s ease,
+              top 0.2s ease,
+              opacity 0.4s ease;
+  z-index: 2;
+}
+
+/* ───────── Concepts Learned Container ───────── */
+#phys-topics-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+#phys-topics-container.show-concepts {
+  opacity: 1;
+}
+#phys-topics-title {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+}
+#phys-topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  max-width: 800px;
+  width: 90%;
+}
+.concept-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  color: inherit;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.concept-item.show-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+.concept-item i {
+  font-size: 1.5rem;
+  min-width: 24px;
+}
+
+/* ───────── More Concepts Learned Container ───────── */
+#phys-achievements-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+#phys-achievements-container.show-more {
+  opacity: 1;
+}
+#phys-achievements-title {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+#phys-achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+  max-width: 800px;
+  width: 90%;
+}
+
+/* ───────── Spacer ───────── */
+.scroll-spacer-5 {
+  height: 600vh;
+}
+
+/* ─── Dark mode overrides ─── */
+body.darkmode #new-page-5,
+body.darkmode #new-page-5 * {
+  color: white !important;
+}
+body.darkmode .concept-item {
+  background: rgba(255,255,255,0.1) !important;
+}
+body.darkmode .concept-item:hover {
+  background: rgba(255,255,255,0.2) !important;
+}
+
+body.darkmode #new-page-5,
+body.darkmode #new-page-5 * {
+  color: white !important;
+}
+
+#new-page,
+#new-page-2,
+#new-page-3,
+#new-page-4,
+#new-page-5 {
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+/* Light mode defaults (you likely already have these) */
+#new-page,
+#new-page-2,
+#new-page-3,
+#new-page-4,
+#new-page-5 {
+  background-color: white;
+  color: black;
+}
+
+/* Dark mode overrides */
+body.darkmode #new-page,
+body.darkmode #new-page-2,
+body.darkmode #new-page-3,
+body.darkmode #new-page-4,
+body.darkmode #new-page-5 {
+  background-color: black !important;
+  color: white !important;
+}
+
+/* ───── Panel 6 Container ───── */
+/* ───────────── Panel 6 (“Sports & Activities”) Styles ───────────── */
+
+/* 1) Panel container: off-screen right until .slide-in-6 */
+#new-page-6 {
+  position: fixed;
+  top: 0;
+  left: 100%;                     /* initially hidden off-screen */
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background-color: inherit;      /* inherit light/dark */
+  color: inherit;
+  scroll-behavior: smooth;
+  transition:
+    left 0.6s ease,
+    background-color 0.6s ease,
+    color 0.6s ease;
+  z-index: 10000;
+}
+#new-page-6.slide-in-6 {
+  left: 0;                        /* slides into view */
+}
+
+/* ───────── “Sports I Play” Title (mimics Chemistry/Physics panels) ───────── */
+#sports-title {
+  position: fixed;
+  /* Start at top: 20px, but JS will move it to vertical-center on slide-in */
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);   /* horizontal centering */
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;               /* full-size initially */
+  margin: 0;
+  opacity: 0;                    /* hidden until panel shows/fades in via JS */
+  transition:
+    font-size 0.2s ease,
+    top 0.2s ease,
+    transform 0.2s ease,
+    opacity 0.4s ease;
+  z-index: 2;
+}
+
+/* ─────────── 2) “Sports I Play” Container (first batch) ─────────── */
+#sports-topics-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  opacity: 0;                    /* hidden until JS adds .show-concepts */
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+#sports-topics-title {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: inherit;
+}
+#sports-topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  max-width: 800px;
+  width: 90%;
+}
+
+/* Each sport bubble = “.concept-item” */
+#sports-topics-grid .concept-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  color: inherit;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+#sports-topics-grid .concept-item i {
+  font-size: 1.5rem;
+  min-width: 24px;
+  color: inherit;
+}
+#sports-topics-grid .concept-item span {
+  font-size: 1.1rem;
+  color: inherit;
+}
+/* When JS adds .show-concepts to #sports-topics-container, pop all children in */
+#sports-topics-container.show-concepts .concept-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ───────── “Other Activities” Container (second batch) ───────── */
+#sports-more-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;                    /* hidden until JS adds .show-more */
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+#sports-more-title {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: inherit;
+  margin-bottom: 1rem;
+}
+#sports-more-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+  max-width: 800px;
+  width: 90%;
+}
+
+/* Each activity also uses same “.concept-item” styles */
+#sports-more-grid .concept-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  color: inherit;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+#sports-more-grid .concept-item i {
+  font-size: 1.5rem;
+  min-width: 24px;
+  color: inherit;
+}
+#sports-more-grid .concept-item span {
+  font-size: 1.1rem;
+  color: inherit;
+}
+/* When JS adds .show-more to #sports-more-container, pop all children in */
+#sports-more-container.show-more .concept-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ───────── Spacer for Panel 6 ───────── */
+.scroll-spacer-6 {
+  height: 600vh; /* enough vertical room for 0%→100% scroll */
+}
+
+/* ───────── Fade-Out Utility ───────── */
+.fade-out {
+  opacity: 0 !important;
+  transition: opacity 0.6s ease;
+}
+
+/* ───────── Dark-Mode Overrides ───────── */
+body.darkmode #new-page-6,
+body.darkmode #new-page-6 * {
+  color: white !important;
+  background: none !important;
+}
+/* If you want a light tinted background behind each bubble in dark mode: */
+body.darkmode #sports-topics-grid .concept-item,
+body.darkmode #sports-more-grid .concept-item {
+  background: rgba(255,255,255,0.1);
+}
+
+/* Ensure Panel 6 transitions background smoothly */
+#new-page-6 {
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+body.darkmode #new-page-6 {
+  background-color: black !important;
+  color: white !important;
+}
+
+
+/* ───────────── Panel 7 (“Typing into the future”) ───────────── */
+
+/* 1) Page 7 container: off-screen right until .slide-in-7 is added */
+#new-page-7 {
+  position: fixed;
+  top: 0;
+  left: 100%;                /* hide off-screen */
+  width: 100%;
+  height: 100%;
+  background-color: inherit; /* inherits light/dark mode */
+  color: inherit;
+  overflow: hidden;
+  display: flex;             /* center content */
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  scroll-behavior: auto;
+  transition:
+    left 0.6s ease,
+    background-color 0.6s ease,
+    color 0.6s ease;
+  z-index: 10000;
+}
+#new-page-7.slide-in-7 {
+  left: 0;                   /* slide into view */
+}
+
+/* 2) Typing area centered */
+#typing-area {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  max-width: 800px;
+  line-height: 1.5;
+  white-space: pre-wrap;     /* allow wrapping */
+  text-align: center;
+  color: inherit;
+}
+
+/* 3) Blinking cursor */
+.cursor {
+  display: inline-block;
+  margin-left: 2px;
+  animation: blink 0.8s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* 4) Final button (same styling as #learn-more-btn) */
+/* 4) Final button (same styling as #learn-more-btn) */
+
+#final-btn {
+  position: fixed;
+  bottom: 10vh;
+  left: 50%;
+  transform: translateX(-50%) translateY(2rem);
+  padding: 0.75rem 2rem;
+  font-size: 1.2rem;
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  color: #fff;                      /* white text */
+  background: #444;                 /* dark grey base */
+  border: 1px solid #333;           /* slightly darker border */
+  border-radius: 12px;
+  box-shadow: none;                 /* remove any shadows */
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.6s ease,
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+  z-index: 5000;
+}
+
+#final-btn.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+#final-btn:hover {
+  background: #555;                 /* slightly lighter grey on hover */
+  border-color: #444;               /* matching slightly lighter border */
+}
+
+#final-btn:active {
+  transform: translateX(-50%) translateY(0.1rem);
+  background: #666;                 /* even lighter when pressed */
+  border-color: #555;
+}
+
+/* Remove any body.darkmode overrides for #final-btn */
+
+
+/* Dark mode overrides */
+body.darkmode #final-btn {
+  background-color: #272727;       /* a solid dark-gray background */
+  border: 1px solid #3d3d3d;       /* a slightly lighter gray border */
+  color: #FFF;                     /* keep the text white */
+}
+
+body.darkmode #final-btn:hover {
+  background-color: #3d3d3d;       /* lighten on hover */
+  border-color:   #555555;         /* adjust border on hover */
+}
+
+/* Ensure Panel 7 transitions background smoothly */
+body.darkmode #new-page-7 {
+  background-color: black !important;
+  color: white !important;
+}
+
+#future-title {
+  position: auto;
+  /* Start at top: 20px, but JS will move it to vertical-center on slide-in */
+  top: 130px;
+  left: 50%;
+  transform: translateX(-50%);   /* horizontal centering */
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;               /* full-size initially */
+  margin: 0;
+  opacity: 0;                    /* hidden until panel shows/fades in via JS */
+  transition:
+    font-size 0.2s ease,
+    top 0.2s ease,
+    transform 0.2s ease,
+    opacity 0.4s ease;
+  z-index: 2;
+}
+
+
+/* Panel 8 uses the same .panel & .panel-title utilities you refactored */
+
+/* ───────────── Panel 8 (“MY CV”) Styles ───────────── */
+
+/* 1) Base panel styling (reuse your existing .panel utility if you have it) */
+/* ───────────── Panel 8 (“MY CV”) Styles ───────────── */
+
+#new-page-8 {
+  position: fixed;
+  top: 0;
+  left: 100%;
+  width: 100%;
+  height: 100%;
+  background-color: inherit;
+  color: inherit;
+  overflow: hidden;            /* we’ll scroll the inner container */
+  transition: left 0.6s ease;
+  z-index: 10000;
+}
+#new-page-8.slide-in {
+  left: 0;
+}
+
+/* Title: hidden until slide-in, then fades in */
+#new-page-8 .panel-title {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 10001;
+}
+#new-page-8.slide-in .panel-title {
+  opacity: 1;
+}
+
+/* CV container: larger margins and padding */
+.cv-container {
+  position: absolute;
+  top: 120px;    /* more space under the title */
+  bottom: 40px;
+  left: 80px;    /* extra side margin */
+  right: 80px;   /* extra side margin */
+  padding: 30px; /* generous inner padding */
+  box-sizing: border-box;
+  background: #fff;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  overflow-y: auto;  /* scroll the PDF inside here */
+  overflow-x: hidden;
+}
+
+
+/* Iframe fills the container */
+.cv-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* ───── Dropdown menu ───── */
+
+#fade-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+  z-index: 99999;
+}
+#fade-overlay.active {
+  opacity: 1;
+}
+
+
+
+#new-page-8 {
+  background-color: white;
+  color: black;
+}
+
+/* Dark mode override */
+body.darkmode #new-page-8 {
+  background-color: black !important;
+  color: white !important;
+}
+
+/* Optional: override specific elements inside */
+body.darkmode #new-page-8 * {
+  color: white !important;
+}
+
+#new-page-8,
+#new-page-8 * {
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Light mode defaults for CV panel */
+#new-page-8 {
+  background-color: white;
+  color: black;
+}
+#new-page-8 .cv-container {
+  background-color: #f7f7f7; /* or whatever light shade you prefer */
+}
+
+/* Dark mode overrides */
+body.darkmode #new-page-8 {
+  background-color: black !important;
+  color: white !important;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+body.darkmode #new-page-8 .cv-container {
+  background-color: black !important;
+  transition: background-color 0.4s ease;
+}
+
+/* Make sure the iframe area itself has a dark backdrop */
+body.darkmode #new-page-8 .cv-container iframe {
+  background-color: black; 
+}
+
+

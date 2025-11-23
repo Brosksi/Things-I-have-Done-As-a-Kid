@@ -1,0 +1,557 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Divay Creation</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://kit.fontawesome.com/277bc1754e.js" crossorigin="anonymous"></script>
+  </head>
+
+  <body class="no-scroll">
+    <div id="fade-overlay"></div>
+    <!-- ───────────── Branding Spiral Section ───────────── -->
+    <div id="logo-group">
+      <div id="canvas-container">
+        <canvas id="turtleCanvas" width="700" height="700"></canvas>
+      </div>
+      <div id="branding">
+        <div class="line1">A Divay</div>
+        <div class="line2">Creation</div>
+      </div>
+      <div id="box-overlay">
+        <div class="line top"></div>
+        <div class="line right"></div>
+        <div class="line bottom"></div>
+        <div class="line left"></div>
+      </div>
+    </div>
+
+    <!-- Scroll-revealed white background overlay -->
+    <div id="white-overlay"></div>
+
+    <!-- ───────────── Scroll Section ───────────── -->
+    <div id="scroll-section">
+      <div id="black-slice"></div>
+      <div class="scroll-content">
+        <!-- Birthday Flip Calendar -->
+        <div id="calendar-flip">
+          <h2 id="birthday-title">My Birthday</h2>
+          <div class="calendar-container">
+            <div class="card" data-label=""></div>
+            <div class="card" data-label=""></div>
+            <div class="card" data-label=""></div>
+            <div class="card" data-label=""></div>
+            <div class="card" data-label=""></div>
+          </div>
+          <div class="calendar-final">
+            <div class="cal-header">January 2010</div>
+            <table class="cal-grid">
+              <thead>
+                <tr>
+                  <th>Su</th>
+                  <th>Mo</th>
+                  <th>Tu</th>
+                  <th>We</th>
+                  <th>Th</th>
+                  <th>Fr</th>
+                  <th>Sa</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td>1</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>5</td>
+                  <td>6</td>
+                  <td>7</td>
+                  <td>8</td>
+                  <td>9</td>
+                </tr>
+                <tr>
+                  <td>10</td>
+                  <td>11</td>
+                  <td>12</td>
+                  <td>13</td>
+                  <td>14</td>
+                  <td>15</td>
+                  <td>16</td>
+                </tr>
+                <tr>
+                  <td>17</td>
+                  <td>18</td>
+                  <td>19</td>
+                  <td>20</td>
+                  <td class="highlight">21</td>
+                  <td>22</td>
+                  <td>23</td>
+                </tr>
+                <tr>
+                  <td>24</td>
+                  <td>25</td>
+                  <td>26</td>
+                  <td>27</td>
+                  <td>28</td>
+                  <td>29</td>
+                  <td>30</td>
+                </tr>
+                <tr>
+                  <td>31</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Hobbies Section -->
+        <div id="hobbies-section">
+          <h2>My Hobbies</h2>
+          <div class="hobby-items">
+            <div id="hobby-basketball" class="hobby">
+              <i class="fas fa-basketball-ball"></i>
+              <span>Basketball</span>
+            </div>
+            <div id="hobby-soccer" class="hobby">
+              <i class="fas fa-futbol"></i>
+              <span>Football</span>
+            </div>
+            <div id="hobby-math" class="hobby">
+              <i class="fas fa-calculator"></i>
+              <span>Math</span>
+            </div>
+            <div id="hobby-cs" class="hobby">
+              <i class="fas fa-computer"></i>
+              <span>Computer Science</span>
+            </div>
+            <div id="hobby-physics" class="hobby">
+              <i class="fas fa-atom"></i>
+              <span>Physics</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Typewriter Text Section -->
+        <div id="typewriter-wrapper">
+          <h1>
+            <span id="typewriter"></span>
+            <span class="cursor">|</span>
+          </h1>
+          <p>scroll down to find out</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───────────── Phrase Scroll Sequence ───────────── -->
+    <div id="phrase-section">
+      <!-- Stage 1: Given This -->
+      <div id="start-phrase">
+        <span class="word given">Given</span>
+        <span class="word this-word">This</span>
+      </div>
+
+      <!-- Stage 2: I can tell you -->
+      <div id="middle-phrase">
+        <span class="word i">I</span>
+        <span class="word can">can</span>
+        <span class="word tell">tell</span>
+        <span class="word you">you</span>
+      </div>
+
+      <!-- Stage 3: My name is Divay -->
+      <div id="end-phrase">My name is Divay</div>
+    </div>
+
+    <!-- “Want to learn more” Button -->
+    <button id="learn-more-btn">Want to learn more</button>
+
+    <!-- ───────────── First “New Page” Container ───────────── -->
+    <div id="new-page">
+      <!-- 1) Title fixed in center, outside scrollable area -->
+      <div class="basic-title">Basic Information</div>
+
+      <!-- 2) Scrollable container (200vh tall) -->
+      <div class="basic-info-container">
+        <!-- Invisible 1px-tall scroll markers at 15%, 30%, 45%, 60%, 75% -->
+        <div class="scroll-trigger trigger-name"></div>
+        <div class="scroll-trigger trigger-age"></div>
+        <div class="scroll-trigger trigger-nationality"></div>
+        <div class="scroll-trigger trigger-location"></div>
+        <div class="scroll-trigger trigger-gender"></div>
+
+        <!-- Five info circles (start hidden at center) -->
+        <div class="info-item" id="item-name">
+          <i class="fas fa-user"></i>
+          <span class="info-label">Divay</span>
+        </div>
+        <div class="info-item" id="item-age">
+          <i class="fas fa-birthday-cake"></i>
+          <span class="info-label">15</span>
+        </div>
+        <div class="info-item" id="item-nationality">
+          <i class="fas fa-flag"></i>
+          <span class="info-label">India</span>
+        </div>
+        <div class="info-item" id="item-location">
+          <i class="fas fa-map-marker-alt"></i>
+          <span class="info-label">China</span>
+        </div>
+        <div class="info-item" id="item-gender">
+          <i class="fas fa-venus-mars"></i>
+          <span class="info-label">Male</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───────────── Second “New Page” Container ───────────── -->
+    <div id="new-page-2">
+      <!-- 1) “Computer Science” Title -->
+      <h1 id="cs-title">Computer Science</h1>
+
+      <!-- 2) “Programming Languages” Container (hidden until 8%) -->
+      <div id="pl-container">
+        <h2 id="pl-title">Programming Languages</h2>
+        <div id="pl-circle">
+          <div class="pl-item"><i class="fab fa-swift"></i><span>Swift</span></div>
+          <div class="pl-item"><i class="fab fa-html5"></i><span>HTML 5</span></div>
+          <div class="pl-item"><i class="fab fa-js-square"></i><span>JavaScript</span></div>
+          <div class="pl-item"><i class="fab fa-python"></i><span>Python</span></div>
+          <div class="pl-item"><i class="fab fa-cuttlefish"></i><span>C ++</span></div>
+        </div>
+      </div>
+
+      <!-- 3) “Projects I’ve Done” Container (hidden until 45%) -->
+      <div id="proj-container">
+        <h2 id="proj-title">Projects I’ve Done</h2>
+        <div id="proj-circle">
+          <div class="proj-item"><i class="fas fa-brain"></i><span>AI / Deep Learning</span></div>
+          <div class="proj-item"><i class="fas fa-gamepad"></i><span>Pygame Games</span></div>
+          <div class="proj-item"><i class="fas fa-microchip"></i><span>Computer & Quantum Arch.</span></div>
+          <div class="proj-item"><i class="fas fa-globe"></i><span>Websites</span></div>
+        </div>
+      </div>
+
+      <!-- 4) Spacer so we can scroll through 0→100% of panel 2 -->
+      <div class="scroll-spacer"></div>
+    </div>
+
+    <!-- ───────────── Third “New Page” Container ───────────── -->
+    <div id="new-page-3">
+      <!-- 1) “Mathematics” Title -->
+      <h1 id="math-title">Mathematics</h1>
+
+      <!-- 2) “Topics I’ve Covered” Container -->
+      <div id="topics-container">
+        <h2 id="topics-title">Topics I’ve Covered</h2>
+        <div id="topics-grid">
+          <div class="topic-item">
+            <i class="fas fa-square-root-alt"></i>
+            <span>Linear Algebra</span>
+          </div>
+          <div class="topic-item">
+            <i class="fas fa-chart-line"></i>
+            <span>Precalculus</span>
+          </div>
+          <div class="topic-item">
+            <i class="fas fa-calculator"></i>
+            <span>Complex Numbers</span>
+          </div>
+          <div class="topic-item">
+            <i class="fas fa-circle"></i>
+            <span>Circle Geometry</span>
+          </div>
+          <div class="topic-item">
+            <i class="fas fa-vector-square"></i>
+            <span>Quadrilateral Geometry</span>
+          </div>
+          <div class="topic-item">
+            <i class="fas fa-drafting-compass"></i>
+            <span>Polygon Geometry</span>
+          </div>
+          <div class="topic-item">
+            <i class="fas fa-cube"></i>
+            <span>3-Dimensional Geometry</span>
+          </div>
+          <div class="topic-item">
+            <i class="fas fa-infinity"></i>
+            <span>Functions</span>
+          </div>
+          <div class="topic-item">
+            <i class="fas fa-equals"></i>
+            <span>Inequalities</span>
+          </div>
+          <div class="topic-item">
+            <i class="fas fa-stream"></i>
+            <span>Sequences &amp; Series</span>
+          </div>
+          <div class="topic-item">
+            <i class="fas fa-filter"></i>
+            <span>Logarithms</span>
+          </div>
+          <div class="topic-item">
+            <i class="fas fa-layer-group"></i>
+            <span>Sets</span>
+          </div>
+          <div class="topic-item">
+            <i class="fas fa-wave-square"></i>
+            <span>Trigonometry</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3) “Competitions & Achievements” Container -->
+      <div id="achievements-container">
+        <h2 id="achievements-title">Competitions &amp; Achievements</h2>
+        <div id="achievements-grid">
+          <div class="ach-item">
+            <i class="fas fa-award"></i>
+            <span>Majority of full scores in school tests</span>
+          </div>
+          <div class="ach-item">
+            <i class="fas fa-trophy"></i>
+            <span>AMC 8</span>
+          </div>
+          <div class="ach-item">
+            <i class="fas fa-trophy"></i>
+            <span>AMC 10</span>
+          </div>
+          <div class="ach-item">
+            <i class="fas fa-trophy"></i>
+            <span>Kangaroo Mathematics Competition</span>
+          </div>
+          <div class="ach-item">
+            <i class="fas fa-trophy"></i>
+            <span>SOF Mathematics Competition</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4) Spacer so we can scroll through 0→100% of panel 3 -->
+      <div class="scroll-spacer-3"></div>
+    </div>
+
+    <!-- ───────────── Fourth “New Page” Container ───────────── -->
+    <!-- ───────────── Fourth “New Page” Container (Page 4) ───────────── -->
+    <!-- …after </div> for #new-page-3… -->
+
+<div id="new-page-4">
+  <!-- 1) “Chemistry” Title -->
+  <h1 id="chem-title">Chemistry</h1>
+
+  <!-- 2) “Concepts Learned” Container -->
+  <div id="chem-topics-container">
+    <h2 id="chem-topics-title">Concepts Learned</h2>
+    <div id="chem-topics-grid">
+      <!-- first batch -->
+      <div class="concept-item"><i class="fas fa-atom"></i><span>Valency</span></div>
+      <div class="concept-item"><i class="fas fa-flask"></i><span>Radicals</span></div>
+      <div class="concept-item"><i class="fas fa-vial"></i><span>Formulas</span></div>
+      <div class="concept-item"><i class="fas fa-balance-scale"></i><span>Chemical Equations</span></div>
+      <div class="concept-item"><i class="fas fa-weight-hanging"></i><span>Relative Atomic Mass</span></div>
+      <div class="concept-item"><i class="fas fa-weight"></i><span>Relative Molecular Mass</span></div>
+      <div class="concept-item"><i class="fas fa-percent"></i><span>Percentage Composition</span></div>
+      <div class="concept-item"><i class="fas fa-ruler-combined"></i><span>Empirical Formula</span></div>
+    </div>
+  </div>
+
+  <!-- 3) “More Concepts Learned” Container -->
+  <div id="chem-achievements-container">
+    <h2 id="chem-achievements-title">More Concepts Learned</h2>
+    <div id="chem-achievements-grid">
+      <!-- second batch -->
+      <div class="concept-item"><i class="fas fa-gem"></i><span>Crystals &amp; Crystallization</span></div>
+      <div class="concept-item"><i class="fas fa-water"></i><span>Hydrated vs. Anhydrous</span></div>
+      <div class="concept-item"><i class="fas fa-fire-alt"></i><span>Oxidation vs. Reduction</span></div>
+      <div class="concept-item"><i class="fas fa-link"></i><span>Ionic vs. Covalent Bonds</span></div>
+      <div class="concept-item"><i class="fas fa-hourglass-half"></i><span>Dobereiner’s Octaves</span></div>
+      <div class="concept-item"><i class="fas fa-table"></i><span>Mendeleev’s Periodic Table</span></div>
+      <div class="concept-item"><i class="fas fa-wind"></i><span>Gas Laws</span></div>
+      <div class="concept-item"><i class="fas fa-flask-poison"></i><span>Acids, Bases &amp; Salts</span></div>
+      <div class="concept-item"><i class="fas fa-exchange-alt"></i><span>Stoichiometry</span></div>
+      <div class="concept-item"><i class="fas fa-bolt"></i><span>Electrolysis</span></div>
+      <div class="concept-item"><i class="fas fa-industry"></i><span>Metallurgy</span></div>
+      <div class="concept-item"><i class="fas fa-leaf"></i><span>Organic Compounds</span></div>
+      <div class="concept-item"><i class="fas fa-circle"></i><span>Alkanes</span></div>
+      <div class="concept-item"><i class="fas fa-circle-notch"></i><span>Alkenes</span></div>
+      <div class="concept-item"><i class="fas fa-cube"></i><span>Alkynes</span></div>
+      <div class="concept-item"><i class="fas fa-wine-bottle"></i><span>Alcohols</span></div>
+      <div class="concept-item"><i class="fas fa-vial"></i><span>Carboxylic Acids</span></div>
+    </div>
+  </div>
+
+  <!-- 4) Spacer so we can scroll through 0→100% in Panel 4 -->
+  <div class="scroll-spacer-4"></div>
+</div>
+
+<!-- …after </div> for #new-page-4… -->
+
+<div id="new-page-5">
+  <!-- 1) “Physics” Title -->
+  <h1 id="phys-title">Physics</h1>
+
+  <!-- 2) “Concepts Learned” Container -->
+  <div id="phys-topics-container">
+    <h2 id="phys-topics-title">Concepts Learned</h2>
+    <div id="phys-topics-grid">
+      <!-- Group 1 (Motion, Laws, and Fluid Pressure) -->
+      <div class="concept-item"><i class="fas fa-running"></i><span>Motion in One Direction</span></div>
+      <div class="concept-item"><i class="fas fa-balance-scale"></i><span>Laws of Motion</span></div>
+      <div class="concept-item"><i class="fas fa-tint"></i><span>Pressure in Fluids</span></div>
+      <div class="concept-item"><i class="fas fa-cloud"></i><span>Atmospheric Pressure</span></div>
+      <div class="concept-item"><i class="fas fa-cogs"></i><span>Upthrust in Fluids</span></div>
+      <div class="concept-item"><i class="fas fa-flask"></i><span>Archimedes' Principle</span></div>
+      <div class="concept-item"><i class="fas fa-balance-scale"></i><span>Flotation</span></div>
+      <div class="concept-item"><i class="fas fa-fire"></i><span>Heat and Energy</span></div>
+    </div>
+  </div>
+
+  <!-- 3) “More Concepts Learned” Container -->
+  <div id="phys-achievements-container">
+    <h2 id="phys-achievements-title">More Concepts Learned</h2>
+    <div id="phys-achievements-grid">
+      <!-- Group 2 (Light, Sound, Current, Magnetism, etc.) -->
+      <div class="concept-item"><i class="fas fa-lightbulb"></i><span>Reflection of Light</span></div>
+      <div class="concept-item"><i class="fas fa-broadcast-tower"></i><span>Propagation of Sound Waves</span></div>
+      <div class="concept-item"><i class="fas fa-plug"></i><span>Current Electricity</span></div>
+      <div class="concept-item"><i class="fas fa-magnet"></i><span>Magnetism</span></div>
+      <div class="concept-item"><i class="fas fa-rocket"></i><span>Work, Energy, and Power</span></div>
+      <div class="concept-item"><i class="fas fa-cogs"></i><span>Machines</span></div>
+      <div class="concept-item"><i class="fas fa-arrow-right"></i><span>Refraction of Light in Plane Surfaces</span></div>
+      <div class="concept-item"><i class="fas fa-arrow-left"></i><span>Refraction Through a Lens</span></div>
+      <div class="concept-item"><i class="fas fa-fire-alt"></i><span>Calorimetry</span></div>
+      <div class="concept-item"><i class="fas fa-radiation"></i><span>Radioactivity</span></div>
+    </div>
+  </div>
+
+  <!-- 4) Spacer for full scroll effect -->
+  <div class="scroll-spacer-5"></div>
+</div>
+
+
+<!-- ───────────── Sixth “New Page” Container ───────────── -->
+<!-- ───────────── Sixth “New Page” Container (Panel 6) ───────────── -->
+<div id="new-page-6">
+  <!-- 1) “Sports I Play” Title -->
+  <h1 id="sports-title">Other things</h1>
+
+  <!-- 2) “Sports I Play” Container (first batch) -->
+  <div id="sports-topics-container">
+    <h2 id="sports-topics-title">Sports I Play</h2>
+    <div id="sports-topics-grid">
+      <!-- Seven sport bubbles as “concept-item” -->
+      <div class="concept-item">
+        <i class="fas fa-futbol"></i>
+        <span>Soccer</span>
+      </div>
+      <div class="concept-item">
+        <i class="fas fa-basketball-ball"></i>
+        <span>Basketball</span>
+      </div>
+      <div class="concept-item">
+        <i class="fa-solid fa-feather"></i>
+        <span>Badminton</span>
+      </div>
+      <div class="concept-item">
+        <i class="fas fa-table-tennis"></i>
+        <span>Table Tennis</span>
+      </div>
+      <div class="concept-item">
+        <i class="fas fa-running"></i>
+        <span>Running</span>
+      </div>
+      <div class="concept-item">
+        <i class="fas fa-swimmer"></i>
+        <span>Swimming</span>
+      </div>
+      <div class="concept-item">
+        <i class="fas fa-baseball-ball"></i>
+        <span>Cricket</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3) “Other Activities” Container (second batch) -->
+  <div id="sports-more-container">
+    <h2 id="sports-more-title">Other Activities</h2>
+    <div id="sports-more-grid">
+      <!-- Six activities as “concept-item” -->
+      <div class="concept-item">
+        <i class="fas fa-award"></i>
+        <span>Regular Honor Roll</span>
+      </div>
+      <div class="concept-item">
+        <i class="fas fa-users"></i>
+        <span>MUN Secretariat</span>
+      </div>
+      <div class="concept-item">
+        <i class="fas fa-chalkboard-teacher"></i>
+        <span>Tutor</span>
+      </div>
+      <div class="concept-item">
+        <i class="fas fa-hands-helping"></i>
+        <span>Food-bank Volunteer</span>
+      </div>
+      <div class="concept-item">
+        <i class="fas fa-book"></i>
+        <span>Local Library Assistant</span>
+      </div>
+      <div class="concept-item">
+        <i class="fas fa-seedling"></i>
+        <span>Park Clean-up Coordinator</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4) Spacer so we can scroll through 0→100% of Panel 6 -->
+  <div class="scroll-spacer-6"></div>
+</div>
+
+
+<!-- ───────────── Seventh “New Page” Container (Panel 7) ───────────── -->
+<div id="new-page-7">
+  <h2 id = "future-title">My Future</h2>
+  <div id="typing-area">
+    <span id="typed-text"></span><span class="cursor">|</span>
+  </div>
+
+  <button id="final-btn">Continue</button>
+</div>
+
+<!-- ───────────── Eighth “New Page” Container (Panel 8) ───────────── -->
+<!-- Panel 8: CV -->
+<div id="new-page-8" class="panel">
+  <h1 class="panel-title">My CV</h1>
+  <div class="cv-container">
+    <iframe src="CV.pdf#toolbar=0&navpanes=0"></iframe>
+  </div>
+</div>
+
+
+
+    <!-- ───────────── Dark/Light Mode Toggle ───────────── -->
+    <div class="toggle-container">
+      <div class="btn">
+        <div class="btn__indicator"></div>
+        <div class="btn__icon-container">
+          <i class="btn__icon fas fa-sun"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+  </body>
+</html>
